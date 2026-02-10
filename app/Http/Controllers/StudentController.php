@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Student;
+use App\Models\Course;
 use Illuminate\Http\Request;
 
 class StudentController extends Controller
@@ -11,6 +12,12 @@ class StudentController extends Controller
     {
         $students = Student::with('course')->get();
         return view('students.index', compact('students'));
+    }
+
+    public function create()
+    {
+        $courses = Course::all();
+        return view('students.create', compact('courses'));
     }
 
 public function store(Request $request)
@@ -35,6 +42,13 @@ public function store(Request $request)
     {
         $student = Student::with('course')->findOrFail($id);
         return view('students.show', compact('student'));
+    }
+
+    public function edit($id)
+    {
+        $student = Student::findOrFail($id);
+        $courses = Course::all();
+        return view('students.edit', compact('student', 'courses'));
     }
 
     public function update(Request $request, $id)
